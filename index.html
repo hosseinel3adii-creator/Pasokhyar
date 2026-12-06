@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#1c2540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پاسخ‌یار (نسخهٔ مستقل)</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4e8ee;--bar:#1c2540;--bart:#eef1f8;--acc:#0e8a8a;--surf:#fff;--ink:#1a2233;--mut:#667088;--line:#d3d9e3;--ub:#0e8a8a;--ubt:#fff;--bb:#eef1f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131a;--bar:#0a0d14;--surf:#1b2029;--ink:#e6e9f0;--mut:#98a2b8;--line:#2b3240;--bb:#252c39;--acc:#2bb3b3;--ub:#167f7f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10131a;--bar:#0a0d14;--surf:#1b2029;--ink:#e6e9f0;--mut:#98a2b8;--line:#2b3240;--bb:#252c39;--acc:#2bb3b3;--ub:#167f7f;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;cursor:pointer}
+#bar{background:var(--bar);color:var(--bart);display:flex;align-items:center;gap:6px;padding:8px 12px;overflow-x:auto;flex:none;white-space:nowrap}
+#bar h1{font-size:16px;font-weight:800;margin:0 0 0 10px}
+.b{background:transparent;color:var(--bart);border:1px solid #ffffff2e;border-radius:8px;padding:6px 10px;font-size:13px}
+.b:hover{background:#ffffff18}.b.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.b.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sep{width:1px;height:24px;background:#ffffff2e;margin:0 4px;flex:none}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff55;padding:0;flex:none}
+.sw.on{outline:2px solid #fff;outline-offset:1px}
+#bar input[type=range]{width:70px;accent-color:var(--acc)}
+#wrap{flex:1;display:flex;min-height:0}
+#view{flex:1;overflow:auto;padding:18px;position:relative}
+#pages{display:flex;flex-direction:column;align-items:center;gap:18px;width:max-content;min-width:100%}
+.page{position:relative;background:#fff;color:#111;box-shadow:0 2px 14px #0003;direction:ltr;flex:none}
+.page .base{display:block;width:100%;height:auto}
+.page .ov{position:absolute;inset:0;width:100%;height:100%}
+#pages:not(.mv) .ov{touch-action:none;cursor:crosshair}
+.lbl{position:absolute;top:-17px;right:0;font-size:11px;color:var(--mut);pointer-events:none;direction:rtl}
+.docx{width:800px;padding:56px 64px;direction:auto;font:15px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-wrap:anywhere}
+.docx img{max-width:100%}.docx table{border-collapse:collapse}.docx td,.docx th{border:1px solid #bbb;padding:4px 8px}
+.ta{position:absolute;min-width:160px;min-height:34px;border:2px dashed var(--acc);background:#fffffff0;color:#111;font:inherit;padding:4px 6px;border-radius:4px;z-index:5;resize:none;field-sizing:content;white-space:pre;direction:auto}
+#empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;border:3px dashed var(--line);margin:18px;border-radius:18px;color:var(--mut)}
+#empty.drag{border-color:var(--acc);background:#0e8a8a14}
+#empty h2{margin:0;color:var(--ink);font-size:24px}
+#empty p{margin:0;max-width:40ch;line-height:1.9}
+#chat{width:350px;flex:none;background:var(--surf);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#chat.off{display:none}
+.ch{padding:12px 14px;font-weight:800;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.ch small{font-weight:400;color:var(--mut);font-size:12px}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:92%;padding:9px 12px;border-radius:12px;line-height:1.85;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-start;background:var(--ub);color:var(--ubt);border-end-start-radius:3px}
+.m.b{align-self:flex-end;background:var(--bb);border-end-end-radius:3px}
+.m button{display:block;margin-top:8px;background:none;border:1px solid var(--line);color:var(--acc);border-radius:7px;padding:3px 9px;font-size:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.chips button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:4px 10px;font-size:12px}
+.chips button:hover{border-color:var(--acc);color:var(--acc)}
+#inp{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+#inp textarea{flex:1;resize:none;height:44px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}
+#inp .b{color:#fff;background:var(--acc);border-color:var(--acc)}
+.cb{padding:0 14px 8px;font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center}
+#toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--bar);color:var(--bart);padding:8px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.s{opacity:1}
+@media (max-width:760px){#chat{position:fixed;inset:auto 0 0 0;height:62%;width:auto;border-top:2px solid var(--acc);z-index:10}}
+
+#mod{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+#mod .card{background:var(--surf);color:var(--ink);border-radius:16px;padding:20px;width:min(560px,100%);max-height:92%;overflow:auto;position:relative;display:flex;flex-direction:column;gap:10px}
+#mod h3{margin:0 0 4px;font-size:18px}
+#mod label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+#mod label.ck{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+#mod input:not([type=checkbox]),#mod select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);font:inherit;font-size:14px}
+#mod .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mod .b{color:var(--ink);border-color:var(--line);padding:10px 14px;font-weight:600}#mod .b.pri{color:#fff}
+#mod .b:disabled{opacity:.6}
+#mod .x{position:absolute;top:10px;left:12px;border:0;background:none;color:var(--mut);font-size:18px}
+.hint{margin:0;font-size:12px;color:var(--mut);line-height:1.8}
+@media(max-width:480px){#mod .g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar">
+  <h1>📝 پاسخ‌یار</h1>
+  <button class="b pri" id="open">باز کردن فایل</button>
+  <input type="file" id="file" multiple accept=".pdf,.docx,image/*" hidden>
+  <button class="b" id="wb" title="افزودن وایت‌برد">🧑‍🏫 وایت‌برد</button>
+  <button class="b" id="qg" title="طراحی سوال، آزمون و کاربرگ">🎓 طراح سوال</button>
+  <span class="sep"></span>
+  <button class="b" data-t="move" title="جابه‌جایی و اسکرول">✋ حرکت</button>
+  <button class="b on" data-t="pen" title="قلم">✏️ قلم</button>
+  <button class="b" data-t="hl" title="ماژیک هایلایت">🖍 ماژیک</button>
+  <button class="b" data-t="text" title="نوشتن متن: روی برگه کلیک کنید؛ روی متن موجود کلیک کنید تا ویرایش شود">T متن</button>
+  <span id="tctl" style="display:inline-flex;align-items:center;gap:4px">
+    <button class="b" id="dr" title="راست‌چین: متن از نقطهٔ کلیک به سمت چپ نوشته می‌شود">راست‌چین</button>
+    <button class="b" id="dl" title="چپ‌چین: متن از نقطهٔ کلیک به سمت راست نوشته می‌شود">چپ‌چین</button>
+    <button class="b" id="tm" title="کوچک‌کردن متن">A−</button>
+    <input type="range" id="tsz" min="8" max="90" value="22" title="اندازهٔ متن">
+    <button class="b" id="tp" title="بزرگ‌کردن متن">A+</button>
+    <span id="tszv" style="min-width:22px;font-size:12px">22</span>
+  </span>
+  <button class="b" data-t="eraser" title="پاک‌کن">🧽 پاک‌کن</button>
+  <button class="b" data-t="line" title="خط راست">╱ خط</button>
+  <button class="b" data-t="rect" title="مستطیل">▭ مستطیل</button>
+  <button class="b" data-t="ell" title="دایره / بیضی">◯ دایره</button>
+  <span class="sep"></span>
+  <span id="sws"></span>
+  <input type="range" id="sz" min="1" max="12" value="3" title="ضخامت / اندازه">
+  <span class="sep"></span>
+  <button class="b" id="undo" title="Ctrl+Z">↩ برگردان</button>
+  <button class="b" id="clr">پاک‌کردن برگه</button>
+  <button class="b" id="zo">−</button><button class="b" id="zi">+</button>
+  <button class="b" id="save">⬇ ذخیره برگه</button>
+  <button class="b" id="tc">💬 چت‌بات</button>
+</div>
+<div id="wrap">
+  <div id="view">
+    <div id="empty">
+      <h2>برگه‌هایتان را اینجا باز کنید</h2>
+      <p>فایل PDF، عکس یا Word را بکشید و رها کنید یا دکمه را بزنید. بعد با قلم و ماژیک و متن، جواب سوال‌ها را روی خود برگه بنویسید و از چت‌بات کمک بگیرید.</p>
+      <button class="b pri" id="open2" style="padding:10px 20px;font-size:15px">انتخاب فایل</button>
+    </div>
+    <div id="pages" class="" hidden></div>
+  </div>
+  <aside id="chat">
+    <div class="ch"><span>دستیار برگه‌ها</span><small id="cinfo">فایلی باز نیست</small></div>
+    <div id="msgs"><div class="m b">سلام! فایل‌هایتان را باز کنید، بعد هر سوالی درباره‌ی محتوای برگه‌ها دارید بپرسید. می‌توانم سوال‌های داخل برگه را حل کنم و جواب را با یک دکمه روی برگه بنویسم.</div></div>
+    <div class="chips"><button>این برگه‌ها را خلاصه کن</button><button>همه‌ی سوال‌های برگه‌ها را پیدا کن و جواب بده</button></div>
+    <label class="cb">دامنهٔ پاسخ چت‌بات: <select id="scope" style="font:inherit;font-size:12px;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:6px"><option value="cur">برگهٔ فعلی (سریع‌تر)</option><option value="all">همهٔ برگه‌ها</option></select></label>
+    <label class="cb"><input type="checkbox" id="sendimg" checked> تصویر برگه‌ی فعلی هم برای چت‌بات فرستاده شود</label>
+    <div id="inp"><textarea id="q" placeholder="سوالتان را بنویسید…"></textarea><button class="b" id="send">ارسال</button></div>
+  </aside>
+</div>
+<div id="mod" hidden><div class="card"><button class="x" id="mx" title="بستن">✕</button><div id="modbody" style="display:flex;flex-direction:column;gap:10px"></div></div></div>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+/* ---- نسخهٔ مستقل: اتصال مستقیم به API شرکت Anthropic با کلید خود کاربر ---- */
+(()=>{
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return''}};
+const K=()=>ls('pk_key'),M=()=>ls('pk_model')||'claude-sonnet-5-5';
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+const hd=document.querySelector('.ch'),cb=document.createElement('button');
+cb.className='b';cb.textContent='⚙';cb.title='تنظیمات چت‌بات';cb.style.cssText='color:var(--ink);border-color:var(--line)';hd.append(cb);
+const pn=document.createElement('div');pn.hidden=true;
+pn.style.cssText='padding:10px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut)';
+const inp='style="width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);font:inherit" dir="ltr"';
+pn.innerHTML='<label>کلید API (از console.anthropic.com)<input id="ck" type="password" '+inp+'></label><label>نام مدل<input id="cm" '+inp+'></label><div>کلید فقط در همین مرورگر ذخیره می‌شود و مستقیم به Anthropic فرستاده می‌شود. هزینهٔ استفاده روی حساب خودتان حساب می‌شود.</div><button class="b" id="cs" style="background:var(--acc);color:#fff;border-color:var(--acc)">ذخیره</button>';
+hd.after(pn);
+const ck=pn.querySelector('#ck'),cm=pn.querySelector('#cm');
+function openCfg(){pn.hidden=false;ck.value=K();cm.value=M()}
+cb.onclick=()=>{pn.hidden?openCfg():pn.hidden=true};
+pn.querySelector('#cs').onclick=()=>{ls('pk_key',ck.value.trim());ls('pk_model',cm.value.trim()||'claude-sonnet-5-5');pn.hidden=true;if(window.toast)toast('تنظیمات ذخیره شد')};
+async function call(msgs,o={}){
+  const key=K();if(!key){openCfg();throw{code:'no_key'}}
+  const ims=await Promise.all((o.images||[]).map(async i=>({type:'image',source:{type:'base64',media_type:i.type||'image/jpeg',data:await b64(i)}})));
+  const m=msgs.map(x=>({role:x.role,content:x.content}));
+  if(ims.length){const l=m[m.length-1];l.content=[...ims,{type:'text',text:l.content}]}
+  let res;
+  try{res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:o.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:M(),max_tokens:o.max||4000,stream:true,messages:m})})}
+  catch(e){throw{code:e.name==='AbortError'?'cancelled':'upstream_error',message:'اتصال برقرار نشد؛ اینترنت را بررسی کنید'}}
+  if(!res.ok){let t='';try{t=(await res.json()).error.message}catch(e){}
+    throw{code:res.status===401||res.status===403?'not_granted':res.status===429?'rate_limited':/too long|too large/i.test(t)?'prompt_too_large':(res.status===400&&ims.length)?'image_rejected':'upstream_error',message:t||('HTTP '+res.status)}}
+  const rd=res.body.getReader(),dec=new TextDecoder();let buf='',text='';
+  try{for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const L=buf.split('\n');buf=L.pop();
+    for(const l of L){if(l.indexOf('data:')!==0)continue;try{const j=JSON.parse(l.slice(5));if(j.type==='content_block_delta'&&j.delta&&j.delta.text){text+=j.delta.text;o.onText&&o.onText({text})}}catch(e){}}}}
+  catch(e){throw{code:e.name==='AbortError'?'cancelled':'upstream_error',text,message:e.message}}
+  return{text};
+}
+const sample=Object.assign((m,o)=>call(m,o),{
+  limits:async()=>({images:{maxCount:4,maxInputBytes:3500000,mediaTypes:['image/jpeg','image/png']}}),
+  json:async(p,o={})=>{const r=await call([{role:'user',content:p+'\n\nReturn only valid JSON, no markdown fences.'}],{images:o.images,max:8000});
+    const t=r.text.replace(/^```(?:json)?|```$/gm,'').trim();
+    try{return JSON.parse(t)}catch(e){const i=t.indexOf('{'),j=t.lastIndexOf('}');if(i>=0&&j>i)return JSON.parse(t.slice(i,j+1));throw{code:'invalid_json'}}}
+});
+window.claude={use:async n=>n==='sample'?sample:n==='downloads'?{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove()}}:null};
+})();
+</script>
+<script>
+const $=s=>document.querySelector(s);
+let tool='pen',color='#d62839',zoom=1,pages=[],ops=[],docs=[],hist=[],busy=false;
+const COLORS=['#d62839','#1d4ed8','#15803d','#111111','#c2410c','#7e22ce'];
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const size=()=>+$('#sz').value;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('s'),2600)}
+
+/* ---------- toolbar ---------- */
+COLORS.forEach((c,i)=>{const b=document.createElement('button');b.className='sw'+(i?'':' on');b.style.background=c;b.title='رنگ';b.onclick=()=>{color=c;if(ed){ed.col=c;ed.ta.style.color=c}document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b));if(tool==='hl'||tool==='eraser'||tool==='move')setTool('pen')};$('#sws').append(b)});
+function setTool(t){tool=t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#pages').classList.toggle('mv',t==='move')}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
+$('#open').onclick=$('#open2').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{openFiles([...e.target.files]);e.target.value=''};
+$('#tc').onclick=()=>$('#chat').classList.toggle('off');
+$('#undo').onclick=undo;
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/TEXTAREA|INPUT/.test(document.activeElement.tagName)){e.preventDefault();undo()}});
+$('#clr').onclick=()=>{const p=curPage();if(!p||!(p.s.length+p.t.length))return;ops.push({p,rm:[...p.s.map(it=>({k:'s',it})),...p.t.map(it=>({k:'t',it}))]});p.s=[];p.t=[];draw(p)};
+function setZoom(z){zoom=Math.max(.4,Math.min(2.5,z));pages.forEach(p=>{p.el.style.width=800*zoom+'px';if(p.inner)p.inner.style.zoom=zoom})}
+$('#zi').onclick=()=>setZoom(zoom+.15);$('#zo').onclick=()=>setZoom(zoom-.15);
+const em=$('#empty');
+['dragover','dragenter'].forEach(v=>document.addEventListener(v,e=>{e.preventDefault();em.classList.add('drag')}));
+['dragleave','drop'].forEach(v=>document.addEventListener(v,e=>{e.preventDefault();em.classList.remove('drag');if(v==='drop')openFiles([...e.dataTransfer.files])}));
+
+/* ---------- pages & drawing ---------- */
+function mkPage(base,doc,num,inner){
+  const el=document.createElement('div');el.className='page';el.style.width=800*zoom+'px';
+  const lb=document.createElement('span');lb.className='lbl';lb.textContent=doc.name+(num?' — صفحه '+num:'');
+  const cv=document.createElement('canvas');cv.className='ov';
+  el.append(base,cv,lb);$('#pages').append(el);
+  const p={el,cv,s:[],t:[],base,inner,doc};pages.push(p);
+  new ResizeObserver(()=>{if(p.s.length||p.t.length)draw(p)}).observe(el);el.__p=p;if(window.io)io.observe(el);
+  bind(p);return p;
+}
+const rtl=s=>/[\u0590-\u08FF]/.test(s);
+function wrap(c,s,mw){const o=[];s.split('\n').forEach(par=>{let l='';par.split(' ').forEach(w=>{const t=l?l+' '+w:w;if(l&&c.measureText(t).width>mw){o.push(l);l=w}else l=t});o.push(l)});return o}
+function draw(p){
+  const cv=p.cv,nw=p.el.clientWidth*2,nh=p.el.clientHeight*2;if(nw&&(cv.width!==nw||cv.height!==nh)){cv.width=nw;cv.height=nh}const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+  c.lineCap=c.lineJoin='round';
+  p.s.forEach(s=>{c.globalAlpha=s.hl?.35:1;c.strokeStyle=s.c;c.lineWidth=s.lw*W;c.beginPath();
+    if(s.k){const[a,b]=s.pts,x0=a[0]*W,y0=a[1]*H,x1=b[0]*W,y1=b[1]*H;
+      if(s.k==='rect')c.rect(x0,y0,x1-x0,y1-y0);
+      else if(s.k==='ell')c.ellipse((x0+x1)/2,(y0+y1)/2,Math.abs(x1-x0)/2,Math.abs(y1-y0)/2,0,0,7);
+      else{c.moveTo(x0,y0);c.lineTo(x1,y1)}}
+    else{s.pts.forEach(([x,y],i)=>i?c.lineTo(x*W,y*H):c.moveTo(x*W,y*H));if(s.pts.length===1)c.lineTo(s.pts[0][0]*W+.01,s.pts[0][1]*H)}
+    c.stroke()});
+  c.globalAlpha=1;c.textBaseline='top';
+  p.t.forEach(t=>{
+    const fs=t.fs*W;c.font=`600 ${fs}px Vazirmatn,Tahoma,sans-serif`;c.fillStyle=t.c;
+    const r=t.dir?t.dir==='rtl':rtl(t.txt);c.direction=r?'rtl':'ltr';
+    const lines=t.w?wrap(c,t.txt,t.w*W):t.txt.split('\n');
+    const mw=Math.max(...lines.map(l=>c.measureText(l).width));
+    const right=r;c.textAlign=r?'right':'left';
+    const ax=(r&&t.w)?(t.x+t.w)*W:t.x*W;
+    lines.forEach((l,i)=>c.fillText(l,ax,t.y*H+i*fs*1.6));
+    const x0=right?ax-mw:ax;t.bb=[x0/W,t.y,(x0+mw)/W,t.y+lines.length*fs*1.6/H];
+  });
+}
+function bind(p){
+  const cv=p.cv;let cur=null;
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,r.width]};
+  cv.onpointerdown=e=>{
+    if(tool==='move')return;
+    const[x,y,rw]=pt(e);e.preventDefault();
+    if(tool==='text'){startText(p,x,y,rw);return}
+    cv.setPointerCapture(e.pointerId);
+    if(tool==='eraser'){cur={rm:[]};erase(p,x,y,cur);draw(p);return}
+    const sh=['line','rect','ell'].includes(tool);cur={c:tool==='hl'?'#ffd60a':color,hl:tool==='hl',k:sh?tool:undefined,lw:(tool==='hl'?size()*4:size())/rw,pts:sh?[[x,y],[x,y]]:[[x,y]]};
+    p.s.push(cur);draw(p);
+  };
+  cv.onpointermove=e=>{if(!cur)return;const[x,y]=pt(e);if(cur.rm)erase(p,x,y,cur);else if(cur.k)cur.pts[1]=[x,y];else cur.pts.push([x,y]);draw(p)};
+  cv.onpointerup=cv.onpointercancel=()=>{if(!cur)return;if(cur.rm){if(cur.rm.length)ops.push({p,rm:cur.rm})}else{if(cur.k)cur.hit=hits(cur);ops.push({p,add:cur,k:'s'})}cur=null};
+}
+function hits(s){const[a,b]=s.pts,o=[],L=(p,q)=>{for(let i=0;i<=16;i++)o.push([p[0]+(q[0]-p[0])*i/16,p[1]+(q[1]-p[1])*i/16])};
+  if(s.k==='rect'){const c=[a,[b[0],a[1]],b,[a[0],b[1]],a];for(let i=0;i<4;i++)L(c[i],c[i+1])}
+  else if(s.k==='ell'){for(let i=0;i<48;i++){const t=i/48*6.2832;o.push([(a[0]+b[0])/2+Math.cos(t)*(b[0]-a[0])/2,(a[1]+b[1])/2+Math.sin(t)*(b[1]-a[1])/2])}}
+  else L(a,b);return o}
+function erase(p,x,y,cur){
+  const a=p.el.clientHeight/p.el.clientWidth,th=.018;
+  p.s=p.s.filter(s=>{if((s.hit||s.pts).some(q=>Math.hypot(q[0]-x,(q[1]-y)*a)<th+s.lw/2)){cur.rm.push({k:'s',it:s});return false}return true});
+  p.t=p.t.filter(t=>{const b=t.bb;if(b&&x>=b[0]-.01&&x<=b[2]+.01&&y>=b[1]-.01&&y<=b[3]+.01){cur.rm.push({k:'t',it:t});return false}return true});
+}
+function startText(p,x,y,rw){
+  document.querySelectorAll('.ta').forEach(t=>t.blur());
+  let ex=null;const prevDir=tdir;
+  for(const t of p.t){const b=t.bb;if(b&&x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){ex=t;break}}
+  if(ex){p.t.splice(p.t.indexOf(ex),1);draw(p);x=ex.x;y=ex.y;$('#tsz').value=Math.round(ex.fs*800);tdir=ex.dir||(rtl(ex.txt)?'rtl':'ltr');syncT()}
+  const pw=p.cv.getBoundingClientRect().width;
+  const ta=document.createElement('textarea');ta.className='ta';ta.placeholder='بنویسید…';ta.value=ex?ex.txt:'';ta.wrap='off';
+  ta.style.color=ex?ex.c:color;ta.style.top=y*100+'%';ta.style.lineHeight='1.6';ta.style.fontWeight='600';
+  const eff=()=>tdir||(ta.value?(rtl(ta.value)?'rtl':'ltr'):'rtl');
+  const place=()=>{const d=eff();ta.dir=d;ta.style.textAlign=d==='rtl'?'right':'left';ta.style.fontSize=tpx()*pw/800+'px';
+    if(ex&&ex.w){ta.style.left=x*100+'%';ta.style.right='auto';ta.style.width=ex.w*100+'%'}
+    else if(d==='rtl'){ta.style.right=(1-x)*100+'%';ta.style.left='auto'}
+    else{ta.style.left=x*100+'%';ta.style.right='auto'}};
+  place();p.el.append(ta);ed={ta,place,col:ex?ex.c:color};
+  let done=false,cancel=false;
+  const fin=()=>{if(done)return;done=true;const col=(ed&&ed.col)||color;ed=null;const v=ta.value.trim(),d=tdir||(rtl(v)?'rtl':'ltr');ta.remove();
+    if(ex){tdir=prevDir;syncT()}
+    if(cancel){if(ex){p.t.push(ex);draw(p)}return}
+    if(ex){if(!v)ops.push({p,rm:[{k:'t',it:ex}]});else{Object.assign(ex,{txt:v,fs:tpx()/800,dir:d,c:col});p.t.push(ex)}draw(p);return}
+    if(!v)return;const it={x,y,txt:v,c:col,fs:tpx()/800,dir:d};p.t.push(it);ops.push({p,add:it,k:'t'});draw(p)};
+  ta.oninput=place;
+  ta.onblur=()=>{if(keepEd){keepEd=false;setTimeout(()=>ta.focus(),0);return}fin()};
+  ta.onkeydown=e=>{if(e.key==='Escape'){cancel=true;ta.blur()}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))ta.blur()};
+  setTimeout(()=>ta.focus(),0);
+}
+function undo(){
+  const o=ops.pop();if(!o)return;
+  if(o.rm)o.rm.forEach(r=>(r.k==='s'?o.p.s:o.p.t).push(r.it));
+  else{const a=o.k==='s'?o.p.s:o.p.t,i=a.indexOf(o.add);if(i>=0)a.splice(i,1)}
+  draw(o.p);
+}
+function curPage(){
+  const m=innerHeight/2;let b=null,bd=1e9;
+  pages.forEach(p=>{const r=p.el.getBoundingClientRect(),d=m>=r.top&&m<=r.bottom?0:Math.min(Math.abs(r.top-m),Math.abs(r.bottom-m));if(d<bd){bd=d;b=p}});
+  return b;
+}
+
+/* ---------- loading files ---------- */
+function clean(h){
+  const d=new DOMParser().parseFromString(h,'text/html');
+  d.querySelectorAll('script,iframe,object,embed,style,link,meta,form').forEach(n=>n.remove());
+  d.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))n.removeAttribute(a.name)}));
+  return d.body.innerHTML;
+}
+async function openFiles(fs){
+  for(const f of fs){
+    try{toast('در حال باز کردن «'+f.name+'»…');await load(f);toast('باز شد: '+f.name)}catch(e){console.error(e);toast('بازکردن «'+f.name+'» ممکن نشد: '+(e&&e.message||e))}
+  }
+  const n=pages.length;$('#cinfo').textContent=docs.length+' فایل، '+n+' برگه';
+}
+function show(){$('#empty').hidden=true;$('#pages').hidden=false}
+async function load(f){
+  const ext=f.name.split('.').pop().toLowerCase();
+  const d={name:f.name,pages:[]};
+  if(ext==='pdf'){
+    if(!window.pdfjsLib)throw new Error('pdf.js');
+    const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;docs.push(d);show();
+    for(let i=1;i<=pdf.numPages;i++){
+      const pg=await pdf.getPage(i),vp=pg.getViewport({scale:1400/pg.getViewport({scale:1}).width});
+      const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);c.className='base';
+      const p=mkPage(c,d,i);p.pg=pg;p.vp=vp;d.pages.push({n:i,txt:'',p});
+    }
+    info();
+    d.ready=(async()=>{for(const x of d.pages){try{const tc=await x.p.pg.getTextContent();x.txt=tc.items.map(i=>i.str).join(' ').trim();x.p.scan=x.txt.length<25}catch(e){}await new Promise(r=>setTimeout(r,0))}})();
+  }else if(ext==='docx'){
+    const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()});
+    const inner=document.createElement('div');inner.className='docx';inner.innerHTML=clean(r.value);inner.style.zoom=zoom;
+    docs.push(d);show();const p=mkPage(inner,d,0,inner);d.pages.push({n:1,txt:inner.innerText.trim(),p});
+  }else if(f.type.startsWith('image/')){
+    const bm=await createImageBitmap(f),k=Math.min(1,1600/bm.width);
+    const c=document.createElement('canvas');c.width=bm.width*k;c.height=bm.height*k;c.className='base';c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    docs.push(d);show();const p=mkPage(c,d,0);p.scan=true;d.pages.push({n:1,txt:'(تصویر)',p});
+  }else throw new Error('type');
+}
+
+/* ---------- save page ---------- */
+$('#save').onclick=async()=>{
+  const p=curPage();if(!p)return toast('ابتدا فایلی باز کنید');
+  await renderPage(p);const dl=await claude.use('downloads').catch(()=>null);if(!dl)return toast('ذخیره در این نمایش ممکن نیست');
+  const o=document.createElement('canvas');o.width=p.cv.width;o.height=p.cv.height;const c=o.getContext('2d');
+  c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);
+  if(p.base instanceof HTMLCanvasElement)c.drawImage(p.base,0,0,o.width,o.height);
+  c.drawImage(p.cv,0,0);
+  o.toBlob(async b=>{try{await dl.save({filename:'answered-page.png',data:b});toast('ذخیره شد')}catch(e){if(e.code!=='declined')toast('ذخیره نشد')}},'image/png');
+  if(p.inner)toast('برای فایل Word فقط نوشته‌های شما ذخیره می‌شود');
+};
+
+/* ---------- chatbot ---------- */
+function addMsg(r,t){const d=document.createElement('div');d.className='m '+r;d.textContent=t;$('#msgs').append(d);d.scrollIntoView({block:'end'});return d}
+function ctxText(all){
+  const cp=(!all&&$('#scope').value==='cur')?curPage():null,lim=cp?20000:40000;let s='';
+  docs.forEach(d=>d.pages.forEach(x=>{if(cp&&x.p!==cp)return;const t=`\n[${d.name} — page ${x.n}]\n${x.txt}\n`;if(s.length+t.length<lim)s+=t}));
+  return s||'(no text)';
+}
+async function flat(p,mx){await renderPage(p);const b=p.base;let k=1,q=.85,blob;for(let i=0;i<3;i++){const o=document.createElement('canvas');o.width=Math.round(b.width*k);o.height=Math.round(b.height*k);const c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);c.drawImage(b,0,0,o.width,o.height);c.drawImage(p.cv,0,0,o.width,o.height);blob=await new Promise(r=>o.toBlob(r,'image/jpeg',q));if(!mx||blob.size<=mx)break;k*=.7;q-=.1}return blob}
+async function pageImages(sample){
+  let L;try{L=(await sample.limits()).images}catch(e){}
+  if(!L){toast('ارسال تصویر در این نمایش ممکن نیست؛ چت‌بات فقط متن را می‌بیند');return[]}
+  const ok=p=>p.base instanceof HTMLCanvasElement,cp=curPage(),set=new Set();
+  if($('#sendimg').checked&&cp){if(ok(cp))set.add(cp);else toast('برگه‌ی Word به‌صورت متن فرستاده می‌شود و نوشته‌های روی آن دیده نمی‌شود')}
+  if($('#scope').value==='all')pages.filter(p=>p.scan&&ok(p)).forEach(p=>set.add(p));
+  return Promise.all([...set].slice(0,Math.min(4,L.maxCount||4)).map(p=>flat(p,L.maxInputBytes)));
+}
+let ctl=null;
+const ERR={no_key:'ابتدا کلید API را در ⚙ تنظیمات (بالای چت) وارد کنید.',not_granted:'کلید API نامعتبر است یا اجازه ندارد؛ در ⚙ تنظیمات بررسی کنید.',rate_limited:'تعداد درخواست‌ها زیاد است؛ کمی بعد دوباره امتحان کنید.',prompt_too_large:'متن فایل‌ها بیش از حد طولانی است؛ فایل کوچک‌تری باز کنید.',cancelled:'متوقف شد.',sampling_disabled:'چت‌بات برای این حساب فعال نیست.',session_expired:'نشست تمام شده؛ صفحه را تازه کنید.',empty_completion:'پاسخ خالی برگشت؛ دوباره بپرسید.'};
+async function ask(q){
+  if(busy||!q.trim())return;busy=true;$('#q').value='';ctl=new AbortController();$('#send').textContent='توقف';
+  addMsg('u',q);const b=addMsg('b','');let got=false;const t0=Date.now();
+  const tick=setInterval(()=>{if(!got)b.textContent='در حال خواندن و فکر کردن… '+Math.round((Date.now()-t0)/1000)+' ثانیه'},500);
+  b.textContent='در حال خواندن و فکر کردن…';
+  try{
+    const sample=await claude.use('sample');
+    if(!sample){b.textContent='چت‌بات در این نمایش در دسترس نیست.';return}
+    const sys='You are a study and homework assistant inside a page-annotation app. The user opened pages (PDF, images, Word). Their extracted text follows, labeled by file and page; attached images are renders of pages and include the answers that the user wrote by hand or typed over the page, so read them, check those answers when asked, and say so if a question has no answer written yet. Answer questions about the content, solve exercises step by step but concisely, and mention page numbers. If the answer is not in the pages, say so and answer from general knowledge, marking it. Reply in the language of the question (default Persian). Write plain text, no markdown tables.';
+    await Promise.race([Promise.all(docs.map(d=>d.ready)),new Promise(r=>setTimeout(r,8000))]);const msgs=[{role:'user',content:sys+'\n\n=== PAGES ===\n'+ctxText()},{role:'assistant',content:'متوجه شدم. سوالتان را بپرسید.'},...hist.slice(-8),{role:'user',content:q}];
+    let images=await pageImages(sample).catch(()=>[]);
+    const run=im=>sample(msgs,{cache:false,signal:ctl.signal,images:im.length?im:undefined,onText:({text})=>{got=true;b.textContent=text;b.scrollIntoView({block:'end'})}});
+    let r;
+    try{r=await run(images)}catch(e){
+      if(images.length&&['image_rejected','images_unavailable','invalid_request'].includes(e.code)){b.textContent='تصویر قبول نشد؛ فقط با متن جواب می‌دهم…';got=false;r=await run([])}else throw e}
+    const txt=(r.text||'').trim();if(!txt)throw{code:'empty_completion'};
+    b.textContent=txt;hist.push({role:'user',content:q},{role:'assistant',content:txt});
+    const ins=document.createElement('button');ins.textContent='✍️ نوشتن این جواب روی برگه';ins.onclick=()=>insertAnswer(txt);b.append(ins);
+  }catch(e){b.textContent=(e&&e.text?e.text+'\n\n':'')+(ERR[e&&e.code]||'پاسخی دریافت نشد ('+((e&&((e.code||'')+' '+(e.message||'')))||'خطا')+'). دوباره امتحان کنید.')}
+  finally{clearInterval(tick);busy=false;$('#send').textContent='ارسال'}
+}
+const clamp=(v,a,z)=>Math.min(z,Math.max(a,isFinite(+v)?+v:a));
+async function autoAnswer(){
+  if(busy)return;const p=curPage();
+  if(!p)return toast('ابتدا فایلی باز کنید');
+  if(!(p.base instanceof HTMLCanvasElement))return toast('نوشتن خودکار برای PDF و عکس است؛ فایل Word را به PDF تبدیل کنید');
+  busy=true;const b=addMsg('b','در حال پیدا کردن سوال‌ها و نوشتن جواب‌ها روی برگه… (ممکن است تا یک دقیقه طول بکشد)');
+  try{
+    const sample=await claude.use('sample');
+    const L=sample&&(await sample.limits().catch(()=>null))?.images;
+    if(!L){b.textContent='ارسال تصویر در این نمایش ممکن نیست، پس نمی‌توانم جای سوال‌ها را روی برگه پیدا کنم. جواب‌ها را از چت بخواهید.';return}
+    const img=await flat(p,L.maxInputBytes);
+    const prompt='This image is one page with questions or exercises. Find every question. For each give a very short, correct answer (a word, a number or one short sentence) in the language of the page (Persian if unsure). Also say where to write it: x,y = top-left corner of the empty space right after or below that question, w = usable width, all as fractions 0-1 of the page width/height; never on top of printed text. Return ONLY JSON like {"items":[{"q":"short question","a":"answer","x":0.1,"y":0.3,"w":0.8}]}';
+    const r=await sample.json(prompt,{images:[img],cache:false});
+    const rw=p.cv.getBoundingClientRect().width||800,items=(Array.isArray(r)?r:(r&&r.items)||[]).filter(i=>i&&i.a);
+    if(!items.length){b.textContent='سوالی در این برگه پیدا نشد. اگر برگه تار است، عکس بهتری باز کنید.';return}
+    const added=[];items.forEach(i=>{const x=clamp(i.x,0,.85),y=clamp(i.y,0,.97),it={x,y,txt:String(i.a),c:color,fs:11/800,w:clamp(i.w||.8,.2,1-x)};p.t.push(it);ops.push({p,add:it,k:'t'});added.push(it)});
+    {const s=added.sort((a,b)=>a.y-b.y);
+    for(let n=0;n<10;n++){draw(p);let ch=false;s.forEach((it,i)=>{const nx=s[i+1],lim=Math.min(.985,nx&&nx.y>it.y+.01?nx.y-.004:1);if(it.bb&&it.bb[3]>lim&&it.fs*rw>7){it.fs*=.88;ch=true}});if(!ch)break}draw(p)}
+    b.textContent=items.length+' جواب روی برگه نوشته شد. جای بعضی‌ها ممکن است کمی جابه‌جا باشد؛ با پاک‌کن، «برگردان» یا ابزار متن اصلاحشان کنید.\n'+items.map(i=>'• '+String(i.q||'').slice(0,60)).join('\n');
+  }catch(e){b.textContent=ERR[e&&e.code]||'نوشتن خودکار انجام نشد ('+((e&&((e.code||'')+' '+(e.message||'')))||'خطا')+').'}
+  finally{busy=false}
+}
+function insertAnswer(txt){
+  const p=curPage();if(!p)return toast('ابتدا فایلی باز کنید');
+  const r=p.cv.getBoundingClientRect(),v=$('#view').getBoundingClientRect();
+  const y=Math.min(.9,Math.max(.03,(v.top+24-r.top)/r.height));
+  const it={x:.05,y,txt:txt.trim(),c:color,fs:12/800,w:.9};
+  p.t.push(it);ops.push({p,add:it,k:'t'});draw(p);toast('روی برگه نوشته شد؛ با پاک‌کن یا «برگردان» می‌توانید حذفش کنید');
+}
+$('#send').onclick=()=>busy?(ctl&&ctl.abort()):ask($('#q').value);
+$('#q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask($('#q').value)}};
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
+{const ab=document.createElement('button');ab.textContent='✍️ جواب‌ها را روی برگه بنویس';ab.onclick=autoAnswer;$('.chips').append(ab)}
+if(innerWidth<760){$('#chat').classList.add('off');zoom=Math.min(1,(innerWidth-36)/800)}
+
+/* ================= وایت‌برد، طراح سوال و کاربرگ ================= */
+const mod=$('#mod');
+function openMod(t){$('#modbody').innerHTML=t;mod.hidden=false}
+$('#mx').onclick=()=>mod.hidden=true;mod.onclick=e=>{if(e.target===mod)mod.hidden=true};
+function info(){$('#cinfo').textContent=docs.length+' فایل، '+pages.length+' برگه'}
+let bn=0;
+$('#wb').onclick=()=>{
+  openMod(`<h3>🧑‍🏫 وایت‌برد</h3>
+  <div class="g2"><label>زمینه<select id="wbg"><option value="blank">سفید ساده</option><option value="lined">خط‌دار</option><option value="grid">شطرنجی (ریاضی)</option><option value="dots">نقطه‌ای</option></select></label>
+  <label>جهت<select id="wbo"><option value="p">عمودی (A4)</option><option value="l">افقی (نمایشی)</option></select></label></div>
+  <button class="b pri" id="wbadd">افزودن وایت‌برد</button>
+  <p class="hint">با قلم، ماژیک، متن و شکل‌ها (خط، مستطیل، دایره) روی آن بنویسید یا بکشید. چت‌بات هم می‌تواند وایت‌برد را ببیند و دربارهٔ آن جواب بدهد. برای ذخیره، «ذخیرهٔ برگه» را بزنید.</p>`);
+  $('#wbadd').onclick=()=>{addBoard($('#wbg').value,$('#wbo').value);mod.hidden=true};
+};
+function addBoard(bg,o){
+  const W=1600,H=o==='l'?900:2262,c=document.createElement('canvas');c.width=W;c.height=H;c.className='base';
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.strokeStyle='#cbd5e3';x.fillStyle='#b6c2d4';x.lineWidth=2;
+  if(bg==='lined')for(let y=120;y<H;y+=70){x.beginPath();x.moveTo(60,y);x.lineTo(W-60,y);x.stroke()}
+  if(bg==='grid'){for(let i=0;i<=W;i+=50){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let j=0;j<=H;j+=50){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}}
+  if(bg==='dots')for(let i=50;i<W;i+=50)for(let j=50;j<H;j+=50)x.fillRect(i-2,j-2,4,4);
+  const d={name:'وایت‌برد '+(++bn),pages:[]};docs.push(d);show();
+  const p=mkPage(c,d,0);p.scan=true;d.pages.push({n:1,txt:'(وایت‌برد)',p});
+  info();setTool('pen');setTimeout(()=>p.el.scrollIntoView({block:'center'}),50);
+}
+function addCanvasDoc(name,cs){
+  const d={name,pages:[]};docs.push(d);show();
+  cs.forEach((c,i)=>{const p=mkPage(c,d,i+1);d.pages.push({n:i+1,txt:c.txt||'',p})});
+  info();if(cs.length)setTimeout(()=>d.pages[0].p.el.scrollIntoView({block:'start'}),50);
+}
+const GR=['پیش‌دبستانی','اول ابتدایی','دوم ابتدایی','سوم ابتدایی','چهارم ابتدایی','پنجم ابتدایی','ششم ابتدایی','هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم','دانشگاه / عمومی'];
+const SUBJ=['ریاضی','علوم تجربی','فارسی (خواندن و نگارش)','املا','قرآن','هدیه‌های آسمان','مطالعات اجتماعی','عربی','انگلیسی','فیزیک','شیمی','زیست‌شناسی','زمین‌شناسی','ادبیات فارسی','تاریخ','جغرافیا','هندسه','آمار و احتمال','حسابان','دین و زندگی','کار و فناوری','هنر'];
+const TY={mix:'ترکیبی (تستی، جای‌خالی، صحیح/غلط، کوتاه‌پاسخ، تشریحی)',test:'تستی (۴ گزینه‌ای)',desc:'تشریحی (کوتاه‌پاسخ و بلندپاسخ)',fill:'جای‌خالی',tf:'صحیح / غلط',act:'کاربرگ فعالیتی (تمرین‌های متنوع)'};
+$('#qg').onclick=()=>{
+  openMod(`<h3>🎓 طراح سوال، آزمون و کاربرگ</h3>
+  <div class="g2"><label>پایهٔ تحصیلی<select id="qgr">${GR.map((g,i)=>`<option${i===6?' selected':''}>${g}</option>`).join('')}</select></label>
+  <label>درس<input id="qs" list="qsl" value="ریاضی"><datalist id="qsl">${SUBJ.map(s=>`<option value="${s}">`).join('')}</datalist></label></div>
+  <label>موضوع / فصل / درس (اختیاری)<input id="qt" placeholder="مثلاً: کسرها، فصل ۳ علوم، فعل ماضی…"></label>
+  <div class="g2"><label>نوع سوال<select id="qy">${Object.entries(TY).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+  <label>تعداد سوال (۳ تا ۲۵)<input id="qn" type="number" min="3" max="25" value="10"></label></div>
+  <div class="g2"><label>سطح دشواری<select id="qd"><option>آسان</option><option selected>متوسط</option><option>دشوار</option><option>ترکیبی از آسان تا دشوار</option></select></label>
+  <label>قالب برگه<select id="qf"><option value="exam">برگهٔ آزمون (با نمره)</option><option value="ws">کاربرگ تمرین</option></select></label></div>
+  <label class="ck"><input type="checkbox" id="qk" checked> پاسخنامه هم ساخته شود</label>
+  <label class="ck"><input type="checkbox" id="qa"> سوال‌ها از روی محتوای برگه‌های باز طرح شود</label>
+  <button class="b pri" id="qgo">ساخت برگه</button><p id="qst" class="hint">برگه‌ی ساخته‌شده مثل بقیه‌ی برگه‌ها باز می‌شود و می‌توانید روی آن جواب بنویسید یا ذخیره‌اش کنید.</p>`);
+  $('#qgo').onclick=genSheet;
+};
+async function genSheet(){
+  if(busy)return;const v=id=>$('#'+id).value,g=v('qgr'),s=v('qs').trim()||'عمومی',t=v('qt').trim(),ty=v('qy'),n=Math.max(3,Math.min(25,+v('qn')||10)),df=v('qd'),fm=v('qf'),key=$('#qk').checked,use=$('#qa').checked;
+  const st=$('#qst'),go=$('#qgo');busy=true;go.disabled=true;st.textContent='در حال طراحی سوال‌ها… ممکن است تا یک دقیقه طول بکشد.';
+  try{
+    const sample=await claude.use('sample');if(!sample)throw{code:'nosample'};
+    const src=use?'\n\nSOURCE MATERIAL (base the questions on this):\n'+ctxText(true).slice(0,15000):'';
+    const prompt=`You are an experienced Iranian school teacher and curriculum designer. Create a ${fm==='ws'?'practice worksheet':'exam sheet'} in Persian (use English only if the subject is English language).
+Grade: ${g}. Subject: ${s}. Topic: ${t||'general, following the Iranian national curriculum for this grade'}. Question type: ${TY[ty]}. Number of questions: ${n}. Difficulty: ${df}.
+Rules: wording and difficulty must suit the grade (very short, simple sentences for early grades). Questions must be answerable in text only (no pictures or diagrams). Write maths in plain text with Unicode symbols (× ÷ √ ² ³ ½). For fill-in-the-blank put ______ inside the sentence. Multiple-choice questions have exactly 4 options. Give a correct, concise answer for every question. "lines" is the number of answer lines to leave blank (0 for test, fill and tf; 1-3 for short; 3-8 for long). Order from easier to harder. "score" is the mark for the question (numbers that sum to 20 for exam sheets).
+Return ONLY JSON: {"title":"...","instructions":"one short line for students","items":[{"type":"test|fill|tf|short|long|activity","q":"...","options":["..."],"a":"...","lines":0,"score":1}]}${src}`;
+    const r=await sample.json(prompt,{cache:false});
+    const items=((Array.isArray(r)?r:r&&r.items)||[]).filter(i=>i&&i.q);
+    if(!items.length)throw{code:'empty'};
+    try{await Promise.all([document.fonts.load('400 34px Vazirmatn'),document.fonts.load('600 34px Vazirmatn'),document.fonts.load('800 52px Vazirmatn')])}catch(e){}
+    const m={g,s,t,exam:fm==='exam',title:(r&&r.title)||((fm==='ws'?'کاربرگ ':'آزمون ')+s+' '+g),ins:(r&&r.instructions)||''};
+    addCanvasDoc(m.title,renderSheet(m,items,false));
+    if(key)addCanvasDoc('پاسخنامه — '+m.title,renderSheet(m,items,true));
+    mod.hidden=true;toast('برگه آماده شد');
+  }catch(e){st.textContent=ERR[e&&e.code]||(e&&e.code==='empty'?'سوالی دریافت نشد؛ دوباره امتحان کنید.':e&&e.code==='nosample'?'طراح سوال در این نمایش در دسترس نیست.':'ساخت برگه انجام نشد ('+((e&&((e.code||'')+' '+(e.message||'')))||'خطا')+'). تعداد سوال را کمتر کنید و دوباره امتحان کنید.')}
+  finally{busy=false;if(go)go.disabled=false}
+}
+const FD=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),LET=['الف','ب','ج','د'];
+function renderSheet(m,items,key){
+  const W=1600,H=2262,M=110,F=34,LH=54,out=[],xr=W-M,mw=W-2*M-20;let c,x,y,txt='';
+  const font=(w,s)=>{x.font=`${w} ${s}px Vazirmatn,Tahoma,sans-serif`};
+  const foot=()=>{font(400,24);x.fillStyle='#888';x.textAlign='center';x.fillText('صفحه '+FD(out.length),W/2,H-80);x.textAlign='right';c.txt=txt};
+  const np=()=>{if(c)foot();c=document.createElement('canvas');c.width=W;c.height=H;c.className='base';x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.direction='rtl';x.textBaseline='top';x.textAlign='right';y=M;txt='';out.push(c)};
+  const para=(t,w,s,px,mx,dry,yy,col)=>{font(w,s);const L=wrap(x,String(t),mx);if(!dry){x.fillStyle=col||'#111';L.forEach((l,i)=>x.fillText(l,px,yy+i*LH))}return L.length*LH};
+  const blk=(it,i,dry)=>{
+    const tp=String(it.type||'');let hh=0;
+    hh+=para(FD(i+1)+') '+it.q,600,F,xr,mw,dry,y);
+    if(!dry&&m.exam&&it.score){font(400,26);x.textAlign='left';x.fillStyle='#777';x.fillText('('+FD(it.score)+' نمره)',M,y+6);x.textAlign='right'}
+    const o=(Array.isArray(it.options)?it.options:[]).slice(0,4);
+    if(tp==='test'&&o.length){
+      if(o.every(s=>String(s).length<24)){const cw=(W-2*M)/2;
+        for(let k=0;k<o.length;k+=2){if(!dry){font(400,F-2);x.fillStyle='#111';x.fillText(LET[k]+') '+o[k],xr-30,y+hh);if(o[k+1]!==undefined)x.fillText(LET[k+1]+') '+o[k+1],xr-30-cw,y+hh)}hh+=LH}}
+      else o.forEach((s,k)=>{hh+=para(LET[k]+') '+s,400,F-2,xr-30,mw-30,dry,y+hh)});
+    }else if(tp==='tf'){if(!dry){font(400,F-2);x.fillStyle='#111';x.fillText('☐ صحیح            ☐ غلط',xr-30,y+hh)}hh+=LH}
+    const L=(tp==='test'||tp==='fill'||tp==='tf')?0:Math.max(1,Math.min(10,Math.round(+it.lines||(tp==='long'?5:2))));
+    if(L){if(!dry){x.strokeStyle='#b9bfca';x.lineWidth=2;for(let j=1;j<=L;j++){const ly=y+hh+j*66-10;x.beginPath();x.moveTo(M+20,ly);x.lineTo(W-M-20,ly);x.stroke()}}hh+=L*66}
+    if(!dry)txt+=FD(i+1)+') '+it.q+(o.length?' | '+o.map((s,k)=>LET[k]+') '+s).join(' | '):'')+'\n';
+    return hh+28;
+  };
+  np();
+  let ts=52;font(800,ts);while(ts>30&&x.measureText(m.title).width>W-2*M){ts-=4;font(800,ts)}
+  x.textAlign='center';x.fillStyle='#111';x.fillText(key?'پاسخنامه — '+m.title:m.title,W/2,y);y+=ts+30;txt+=m.title+'\n';
+  font(400,28);x.fillStyle='#555';x.fillText(m.s+' — '+m.g+(m.t?' — '+m.t:''),W/2,y);y+=56;x.textAlign='right';
+  if(!key){font(400,30);x.fillStyle='#111';x.fillText(m.exam?'نام و نام‌خانوادگی: ..............................    تاریخ: ..........    نمره: ........':'نام: ..............................    تاریخ: ..........',xr,y);y+=62}
+  x.strokeStyle='#999';x.lineWidth=2;x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();y+=26;
+  if(!key&&m.ins){y+=para(m.ins,400,28,xr,mw,false,y,'#444')+20}
+  items.forEach((it,i)=>{
+    if(key){const t=FD(i+1)+') '+String(it.a==null?'':it.a),hh=para(t,400,F,xr,mw,true,y)+14;if(y+hh>H-M-70)np();para(t,400,F,xr,mw,false,y);txt+=t+'\n';y+=hh}
+    else{const hh=blk(it,i,true);if(y+hh>H-M-70)np();blk(it,i,false);y+=hh}
+  });
+  foot();return out;
+}
+
+/* ===== اندازه و جهت متن، بارگذاری تنبلانهٔ PDF ===== */
+var tdir='',ed=null,keepEd=false;
+const tpx=()=>+$('#tsz').value||22;
+function syncT(){$('#dr').classList.toggle('on',tdir==='rtl');$('#dl').classList.toggle('on',tdir==='ltr');$('#tszv').textContent=tpx()}
+$('#tsz').oninput=()=>{syncT();if(ed)ed.place()};
+$('#tm').onclick=()=>{$('#tsz').value=Math.max(8,tpx()-2);syncT();if(ed)ed.place()};
+$('#tp').onclick=()=>{$('#tsz').value=Math.min(90,tpx()+2);syncT();if(ed)ed.place()};
+$('#dr').onclick=()=>{tdir=tdir==='rtl'?'':'rtl';syncT();if(ed)ed.place()};
+$('#dl').onclick=()=>{tdir=tdir==='ltr'?'':'ltr';syncT();if(ed)ed.place()};
+['#tctl','#sws'].forEach(s=>$(s).addEventListener('pointerdown',()=>{if(ed){keepEd=true;setTimeout(()=>{keepEd=false},500)}},true));
+function renderPage(p){
+  if(!p.pg)return Promise.resolve();if(p.rend)return p.rend;
+  p.rend=p.pg.render({canvasContext:p.base.getContext('2d'),viewport:p.vp}).promise.then(()=>{p.rdone=true}).catch(()=>{p.rend=null});
+  return p.rend;
+}
+var io=new IntersectionObserver(es=>es.forEach(e=>{
+  const p=e.target.__p;if(!p||!p.pg)return;
+  if(e.isIntersecting)renderPage(p);
+  else if(p.rdone){p.base.width=p.base.width;p.rend=null;p.rdone=false}
+}),{root:$('#view'),rootMargin:'1200px 0px'});
+syncT();
+</script>
+</body>
+</html>
